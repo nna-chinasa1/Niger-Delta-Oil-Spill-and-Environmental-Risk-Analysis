@@ -1,0 +1,9 @@
+// Query: check_step8_habitat
+// Standalone Power Query M expression extracted from the workbook.
+// Paste the expression below into this query's Advanced Editor.
+
+let
+    Source = stg_nosdra,
+    #"Grouped Rows" = Table.Group(Source, {"habitat_status"}, {{"Records", each Table.RowCount(_), Int64.Type}})
+in
+    #"Grouped Rows"
