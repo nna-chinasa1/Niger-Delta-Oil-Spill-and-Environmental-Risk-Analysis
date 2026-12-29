@@ -1,0 +1,12 @@
+NOSDRA EXCEL POWER QUERY GITHUB PACKAGE
+
+Source workbook: Niger Delta Oil Spill Analysis.xlsb
+Extracted query definitions: 60
+Output format: standalone plain-text Power Query M expressions (.pq)
+Workbook-level shared declarations: removed for Advanced Editor use
+Local CSV path: replaced with a placeholder in raw_nosdra
+Transformation logic: not intentionally redesigned
+ZIP integrity: verified after packaging
+Excel refresh/execution testing: not performed in this environment
+Dependency inventory: reference matching only; not a full dependency graph
+Source CSV: not included
