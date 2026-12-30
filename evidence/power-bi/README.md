@@ -4,7 +4,7 @@ This folder contains screenshots of the Power BI dashboard reports, KPI visualiz
 
 Click an image to view it in full size.
 
-[![Home page Dashboard](Home page.png)](Home.png)
+[![Home Dashboard](Home%20page.png)](Home%20page.png)
 
 [![Executive Overview](Executive-Overview.png)](Executive-Overview.png)
 
