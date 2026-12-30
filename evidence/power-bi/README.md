@@ -1,31 +1,17 @@
-# Power BI Dashboard Evidence
+# # Power BI Dashboard Evidence
 
 This folder contains screenshots of the Power BI dashboard reports, KPI visualizations, and supporting data transformation work developed for this project.
 
-Dashboard Pages
+Click an image to view it in full size.
 
-Click a dashboard title or image to view the corresponding screenshot in full size.
+[![Home Dashboard](home.png)](home.png)
 
-1. Home
+[![Executive Overview](executive-overview.png)](executive-overview.png)
 
-Home Dashboard
+[![Geographic Incident Analysis](geographic-incident-analysis.png)](geographic-incident-analysis.png)
 
-2. Executive Overview
+[![Environmental Response and Remediation](environmental-response-and-remediation.png)](environmental-response-and-remediation.png)
 
-Executive Overview
+[![Company Reporting and Operational Patterns](company-reporting-and-operational-patterns.png)](company-reporting-and-operational-patterns.png)
 
-3. Geographic Incident Analysis
-
-Geographic Incident Analysis
-
-4. Environmental Response and Remediation
-
-Environmental Response and Remediation
-
-5. Company Reporting and Operational Patterns
-
-Company Reporting and Operational Patterns
-
-6. Environmental and Data Quality
-
-Environmental and Data Quality
+[![Environmental and Data Quality](environmental-and-data-quality.png)](environmental-and-data-quality.png)
