@@ -76,7 +76,7 @@ Where a value could not be confidently interpreted, it was flagged or retained f
 
 The final Power Query output contains 21,085 records and 80 columns, with zero error rows reported during validation.
 
-Detailed transformation notes and validation results are available in the `excel-power-query/` directory.
+Detailed transformation notes and validation results are available in the [`excel-power-query/`](./excel-power-query/) directory.
 
 ## PostgreSQL Analysis
 
@@ -124,12 +124,12 @@ Four SQL scripts support the PostgreSQL workflow:
 
 | File | Description |
 | :--- | :--- |
-| `01_data_cleaning.sql` | Database cleaning and correction operations |
-| `02_views_and_filtering.sql` | Analytical view creation and record filtering |
-| `03_exploratory_analysis.sql` | Exploratory queries and descriptive analysis |
-| `04_validation_and_audits.sql` | Validation checks and audit queries |
+| [`01_data_cleaning.sql`](./postgresql/01_data_cleaning.sql) | Database cleaning and correction operations |
+| [`02_views_and_filtering.sql`](./postgresql/02_views_and_filtering.sql) | Analytical view creation and record filtering |
+| [`03_exploratory_analysis.sql`](./postgresql/03_exploratory_analysis.sql) | Exploratory queries and descriptive analysis |
+| [`04_validation_and_audits.sql`](./postgresql/04_validation_and_audits.sql) | Validation checks and audit queries |
 
-The scripts and database documentation are available in `postgresql/`.
+The scripts and database documentation are available in [`postgresql/`](./postgresql/).
 
 ## Power BI Dashboards
 
@@ -139,7 +139,7 @@ The dashboards provide a visual way to explore reported oil spill incidents, exa
 
 The reporting work forms the visualisation stage of the project, building on the cleaned dataset and PostgreSQL analysis.
 
-Dashboard files and related documentation are organised in `power-bi/`.
+Dashboard files and related documentation are organised in [`power-bi/`](./power-bi/).
 
 ## Data Interpretation and Limitations
 
@@ -158,52 +158,44 @@ These limitations are important when using the analysis to understand environmen
 
 ## Repository Structure
 
-```text
-Niger-Delta-Oil-Spill-and-Environmental-Risk-Analysis/
-│
-├── README.md
-│
-├── excel-power-query/
-│   ├── README.md
-│   ├── queries/
-│   ├── query-inventory/
-│   └── validation/
-│       ├── README.md
-│       ├── Data_Cleaning_Validation_Report.pdf
-│       └── Data_Cleaning_Validation_Report.docx
-│
-├── postgresql/
-│   ├── README.md
-│   ├── 01_data_cleaning.sql
-│   ├── 02_views_and_filtering.sql
-│   ├── 03_exploratory_analysis.sql
-│   └── 04_validation_and_audits.sql
-│
-├── power-bi/
-│   ├── README.md
-│   ├── transformations/
-│   └── dashboards/
-│
-├── evidence/
-│   ├── excel-power-query/
-│   ├── postgresql/
-│   └── power-bi/
-│
-└── documentation/
-    ├── technical-documentation/
-    ├── methodology/
-    └── data-dictionary/
-```
+* 📁 **Niger-Delta-Oil-Spill-and-Environmental-Risk-Analysis/**
+  * 📄 [README.md](./README.md)
+  * 📁 [excel-power-query/](./excel-power-query/)
+    * 📄 [README.md](./excel-power-query/README.md)
+    * 📁 [queries/](./excel-power-query/queries/)
+    * 📁 [query-inventory/](./excel-power-query/query-inventory/)
+    * 📁 [validation/](./excel-power-query/validation/)
+      * 📄 [README.md](./excel-power-query/validation/README.md)
+      * 📄 [Data_Cleaning_Validation_Report.pdf](./excel-power-query/validation/Data_Cleaning_Validation_Report.pdf)
+      * 📄 [Data_Cleaning_Validation_Report.docx](./excel-power-query/validation/Data_Cleaning_Validation_Report.docx)
+  * 📁 [postgresql/](./postgresql/)
+    * 📄 [README.md](./postgresql/README.md)
+    * 📄 [01_data_cleaning.sql](./postgresql/01_data_cleaning.sql)
+    * 📄 [02_views_and_filtering.sql](./postgresql/02_views_and_filtering.sql)
+    * 📄 [03_exploratory_analysis.sql](./postgresql/03_exploratory_analysis.sql)
+    * 📄 [04_validation_and_audits.sql](./postgresql/04_validation_and_audits.sql)
+  * 📁 [power-bi/](./power-bi/)
+    * 📄 [README.md](./power-bi/README.md)
+    * 📁 [transformations/](./power-bi/transformations/)
+    * 📁 [dashboards/](./power-bi/dashboards/)
+  * 📁 [evidence/](./evidence/)
+    * 📁 [excel-power-query/](./evidence/excel-power-query/)
+    * 📁 [postgresql/](./evidence/postgresql/)
+    * 📁 [power-bi/](./evidence/power-bi/)
+  * 📁 [documentation/](./documentation/)
+    * 📁 [technical-documentation/](./documentation/technical-documentation/)
+    * 📁 [methodology/](./documentation/methodology/)
+    * 📁 [data-dictionary/](./documentation/data-dictionary/)
 
 ## Project Documentation
 
 Supporting materials are organised within the repository:
 
-* **Excel and Power Query:** Transformation queries, query inventory, and validation reports.
-* **PostgreSQL:** SQL scripts, filtering logic, exploratory queries, and audit checks.
-* **Power BI:** Dashboard files, transformations, and reporting documentation.
-* **Evidence:** Screenshots and supporting project materials.
-* **Documentation:** Technical notes, methodology, and data dictionary.
+* [**Excel and Power Query:**](./excel-power-query/) Transformation queries, query inventory, and validation reports.
+* [**PostgreSQL:**](./postgresql/) SQL scripts, filtering logic, exploratory queries, and audit checks.
+* [**Power BI:**](./power-bi/) Dashboard files, transformations, and reporting documentation.
+* [**Evidence:**](./evidence/) Screenshots and supporting project materials.
+* [**Documentation:**](./documentation/) Technical notes, methodology, and data dictionary.
 
 ## Conclusion
 
