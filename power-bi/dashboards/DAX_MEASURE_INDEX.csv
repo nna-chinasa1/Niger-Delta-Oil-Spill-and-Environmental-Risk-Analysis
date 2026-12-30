@@ -1,0 +1,57 @@
+Source file,Measure name
+01_company_name_completeness(%).txt,Company Name Completeness (%)
+02_company_name_missing_count.txt,Company Name Missing Count
+03_company_name_recorded_count.txt,Company Name Recorded Count
+04_company_name_unavailable_count.txt,Company Name Unavailable Count
+06_confirmed_geolocated_incident_trend_label.txt,Confirmed Geolocated Incident Trend Label
+07_confirmed_geolocated_incidents.txt,Confirmed Geolocated Incidents
+08_date_sequence_consistency(%).txt,Date Sequence Consistency (%)
+09_estimated_quantity_category_count.txt,Estimated Quantity Category Count
+10_geographic_coverage(%).txt,Geographic Coverage %
+11_geolacated_incident_change(%).txt,Geolocated Incident Change %
+12_geolacted_incident_trend_label.txt,Geolocated Incident Trend Label
+13_incident_date_completeness(%).txt,Incident Date Completeness (%)
+14_incident_date_missing_count.txt,Incident Date Missing Count
+15_incident_date_recorded_count.txt,Incident Date Recorded Count
+16_incident_with_final_laboratory_result_date.txt,Incidents with Final Laboratory Result Date
+17_incidents_with_recorded_cleanup_completion.txt,Incidents with Recorded Cleanup Completion
+18_incidents_with_recorded_containment.txt,Incidents with Recorded Containment
+19_incidentss_with_recorded_post_cleanup_inspection.txt,Incidents with Recorded Post-Cleanup Inspection
+20_incidents_wih_recorded_remediation_start.txt,Incidents with Recorded Remediation Start
+21_invalid_date_sequence_count.txt,Invalid Date Sequence Count
+22_latitude_record_t.txt,Latitude Record t
+23_Lga_information_completeness(%).txt,LGA Information Completeness (%)
+24_lga_missing_count.txt,LGA Missing Count
+25_lga_recorded_count.txt,LGA Recorded Count
+26_lga_unvailable_count.txt,LGA Unavailable Count
+27_lgas_affected.txt,LGAs Affected
+28_missing_estimated_quantity.txt,Missing Estimated Quantity
+29_positive_estimated_quantity.txt,Positive Estimated Quantity
+30_previous_year_confirmed_geolocated_incidents.txt,Previous Year Confirmed Geolocated Incidents
+31_previous_year_geolocated_incidents.txt,Previous Year Geolocated Incidents
+32_records_with_both_dates.txt,Records with Both Dates
+33_state_information_completeness(%).txt,State Information Completeness (%)
+34_state_missing_count.txt,State Missing Count
+35_state_recorded_count.txt,State Recorded Count
+36_state_unavailable_count.txt,State Unavailable Count
+37_states_affected.txt,States Affected
+38_test_latutude_blank.txt,Test Latitude Blank
+39_total_geolocated_incidents.txt,Total Geolocated Incidents
+40_unclassified_estimated_quantity.txt,Unclassified Estimated Quantity
+41_zero_estimated_quantity.txt,Zero Estimated Quantity
+42_average_incidents_per_company.txt,Average Incidents per Company
+43_companies_with_multiple_incidents.txt,Companies with Multiple Incidents
+44_confirmed_incident_change(%).txt,Confirmed Incident Change %
+45_confirmed_incident_trend_label.txt,Confirmed Incident Trend Label
+46_confirmed_incidents.txt,Confirmed Incidents
+47_confirmed_record_share.txt,Confirmed Record Share
+48_incident_change(%).txt,Incident Change %
+50_incident_trend_label.txt,Incident Trend Label
+51_previous_year_confirmed_incidents.txt,Previous Year Confirmed Incients
+52_previous_year_incidents.txt,Previous Year Incidents
+53_previous_year_reviewed_incidents.txt,Previous Year Reviewed Incidents
+54_reviewed_incident_change(%).txt,Reviewed Incident Change %
+55_reviewed_incident_trend_label.txt,Reviewed Incident Trend Label
+56_reviewed_incidents.txt,Reviewed Incidents
+57_total_incidents.txt,Total Incident
+58_total_reporting_companies.txt,Total Reporting Companies
