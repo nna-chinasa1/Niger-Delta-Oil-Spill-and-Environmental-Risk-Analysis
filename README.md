@@ -1,206 +1,266 @@
 # Niger Delta Oil Spill and Environmental Risk Analysis
 
-An end-to-end data analytics project examining reported oil spill incidents in Nigeria using data from the Nigerian Oil Spill Detection and Response Agency (NOSDRA).
+An environmental data analytics project examining reported oil-spill incidents in Nigeria using data from the Nigerian Oil Spill Monitor, maintained by the National Oil Spill Detection and Response Agency (NOSDRA).
 
-The project uses Excel, Power Query, PostgreSQL, and Power BI to prepare, validate, analyse, and visualise oil spill incident data. It focuses on identifying patterns in reported incidents while documenting data-quality issues and limitations that affect interpretation.
+The project applies data profiling, data cleaning, validation, PostgreSQL analysis and Power BI reporting to examine reported incident patterns, geographic distribution, operational reporting and environmental response information.
 
 ## Project Overview
 
-Oil spill records can contain incomplete information, inconsistent reporting formats, duplicate entries, and location or measurement uncertainties. These issues need to be addressed before the data can support meaningful analysis.
+Oil-spill incident records contain information that can support environmental monitoring and decision-making. However, inconsistent reporting, missing information, duplicated records, classification differences and incomplete geographic data can affect the reliability of analysis.
 
-This project develops a structured workflow for working with the available incident records, from the original dataset through data preparation and SQL analysis to interactive Power BI reporting.
+This project develops a structured analytical workflow for examining these records while preserving their original context, documenting data-quality decisions and distinguishing recorded information from independently verified environmental conditions.
 
-## Objectives
+The analysis focuses on the quality, structure and interpretation of reported incident data. It does not claim to independently measure environmental contamination or verify the success of remediation activities.
 
-* Clean and standardise reported incident data.
-* Assess data completeness, consistency, and quality.
-* Identify duplicate records and questionable entries.
-* Standardise geographical and company information where supported by the available evidence.
-* Prepare an analytical dataset in PostgreSQL.
-* Explore incident patterns using SQL.
-* Present findings through Power BI dashboards.
-* Document assumptions, validation checks, and analytical limitations.
+## Project Objectives
 
-## Tools Used
+- Assess the completeness, consistency and reliability limitations of reported oil-spill incident records.
+- Preserve source information while applying documented data-cleaning and standardisation procedures.
+- Identify missing values, duplicate candidates, invalid records, classification inconsistencies and geographic data-quality issues.
+- Develop a structured PostgreSQL environment for analytical querying and validation.
+- Examine incident patterns, geographic distribution, company reporting and environmental response information.
+- Develop a Power BI reporting solution to communicate analytical results.
+- Document methodological decisions, assumptions, exceptions and limitations for transparency and reproducibility.
 
-| Tool | Purpose |
-| :--- | :--- |
-| **Microsoft Excel** | Initial data inspection and preparation |
-| **Power Query** | Data cleaning, transformation, and validation |
-| **PostgreSQL** | Data storage, filtering, and exploratory analysis |
-| **pgAdmin 4** | Database management and SQL execution |
-| **Power BI** | Data modelling and dashboard development |
-| **GitHub** | Project documentation and version control |
+## Data Source
 
-## Dataset
+**Source:** Nigerian Oil Spill Monitor  
+**Agency:** National Oil Spill Detection and Response Agency (NOSDRA)
 
-**Source:** NOSDRA Oil Spill Monitor
+The dataset contains reported oil-spill incident records. The information is associated with Joint Investigation Visits (JIVs) and information supplied by oil companies.
 
-The original dataset contains 21,085 incident records and 42 columns.
+The figures below describe the project extract used for this analysis, not the current live record count on the NOSDRA platform.
 
-The dataset passed through several preparation and analysis stages:
+### Original Dataset
 
-| Stage | Records | Columns |
-| :--- | :--- | :--- |
-| Original dataset | 21,085 | 42 |
-| Power Query output | 21,085 | 80 |
-| PostgreSQL cleaned table | 21,085 | 80 |
-| PostgreSQL analysis view | 18,437 | 81 |
+| Dataset attribute | Value |
+| --- | --- |
+| Original records | 21,085 |
+| Original source columns | 42 |
+| Records retained during Excel cleaning | 21,085 |
+| Record retention during Excel cleaning | 100% |
 
-The Power Query output retains the original records while adding fields used for standardisation, classification, and data-quality assessment.
+## Tools and Technologies
 
-## Data Cleaning and Preparation
+| Tool | Application |
+| --- | --- |
+| Microsoft Excel | Initial data inspection and preparation |
+| Power Query (M) | Data profiling, cleaning, standardisation and derived fields |
+| PostgreSQL | Data storage, filtering, validation and exploratory analysis |
+| pgAdmin 4 | Database administration and SQL execution |
+| Power BI | Data modelling, DAX measures and dashboard reporting |
+| Git and GitHub | Version control, technical documentation and project publication |
 
-Excel and Power Query were used to prepare the source data for analysis.
+## Analytical Workflow
 
-The original source query was preserved, and a separate cleaned output was created. Records were not indiscriminately deleted during the cleaning process. Instead, potential issues were identified and classified so they could be reviewed and handled using documented rules.
+### 1. Data Profiling and Preparation
 
-The main preparation activities included:
+The original dataset was inspected to understand its structure, field completeness, data types, unique identifiers and inconsistencies.
 
-* Cleaning text fields and standardising empty values.
-* Identifying duplicate records and duplicate incident IDs.
-* Parsing and validating date fields.
-* Extracting and screening geographical coordinates.
-* Standardising state and Local Government Area names.
-* Reviewing company-name variations.
-* Classifying reported causes, contaminants, and spill-area habitats.
-* Identifying placeholder values.
-* Parsing reported spill quantities and spill areas.
-* Applying final data types and validation checks.
+The initial extract contained 21,085 records and 42 source columns.
 
-## Data Quality Checks
+Profiling identified issues including:
 
-The validation process examined missing values, inconsistent entries, date errors, geographical coordinates, classification issues, and measurement formats.
+- Missing and blank values.
+- Inconsistent text entries and placeholder values.
+- Variations in company and geographic names.
+- Non-numeric entries in quantity fields.
+- Invalid or unusual coordinate values.
+- Incomplete incident and remediation dates.
+- Sparse cleanup, recovery and laboratory-result information.
 
-Where a value could not be confidently interpreted, it was flagged or retained for review rather than assigned an unsupported value.
+### 2. Excel and Power Query Data Cleaning
 
-The final Power Query output contains 21,085 records and 80 columns, with zero error rows reported during validation.
+Power Query was used to develop a structured cleaning process while retaining the original source information.
 
-Detailed transformation notes and validation results are available in the [`excel-power-query/`](./excel-power-query/) directory.
+The resulting cleaned dataset contained:
 
-## PostgreSQL Analysis
+| Attribute | Result |
+| --- | --- |
+| Records | 21,085 |
+| Columns | 80 |
+| Retained source fields | 39 |
+| Derived fields | 41 |
+| Power Query error rows | 0 |
+| Distinct incident identifiers | 21,085 |
 
-The cleaned dataset was imported into PostgreSQL for structured querying, filtering, and exploratory analysis.
+No records were deleted during the Excel Power Query cleaning stage. Data-quality issues were classified and flagged rather than automatically removed.
 
-The database contains two relevant objects:
+The cleaning process included text standardisation, date handling, coordinate parsing, geographic and company-name review, quantity preparation, classification and data-quality indicators.
 
-| Object | Records | Columns |
-| :--- | :--- | :--- |
-| `oil_spill.clean_incidents` | 21,085 | 80 |
-| `oil_spill.incidents_for_analysis` | 18,437 | 81 |
+The 100% record retention rate refers only to the preservation of rows during this cleaning stage. It does not mean every field was complete or every source value was valid.
 
-The analysis view applies the project’s inclusion and exclusion criteria. It retains records classified as confirmed or reviewed.
+### 3. PostgreSQL Database and Analytical Filtering
 
-### Analysis Population
+The cleaned dataset was imported into PostgreSQL under the `oil_spill` schema.
 
-The final analysis view contains:
+The principal cleaned table is:
 
-| Classification | Records |
-| :--- | :--- |
-| Confirmed | 17,127 |
-| Reviewed | 1,310 |
-| **Total** | **18,437** |
+`oil_spill.clean_incidents`
 
-A further 602 records have no incident date. They remain in the analysis population but are excluded from analyses that require a valid incident date.
+It contains 21,085 records and 80 columns.
 
-### Record Filtering
+A separate analytical view was developed:
 
-The documented filtering process reduces the original dataset as follows:
+`oil_spill.incidents_for_analysis`
 
-| Filtering stage | Records remaining |
-| :--- | :--- |
-| Initial dataset | 21,085 |
-| Empty records excluded | 21,049 |
-| Duplicate copies excluded | 20,946 |
-| Invalid records excluded | 20,340 |
-| Inconclusive records excluded | 20,312 |
-| No-spill records excluded | 18,437 |
+The view contains 18,437 records and 81 columns.
 
-The duplicate-copy count in this SQL filtering process is different from the duplicate results identified during Power Query preparation. The two figures represent different stages and criteria.
+#### Sequential Filtering Results
 
-### SQL Scripts
+The following table presents the sequential filtering process. Each excluded record is counted once, at the first filtering reason that applies.
 
-Four SQL scripts support the PostgreSQL workflow:
+| Filtering stage | Records excluded | Percentage of original dataset | Records remaining |
+| --- | ---: | ---: | ---: |
+| Initial dataset | 0 | 0.00% | 21,085 |
+| Empty records | 36 | 0.17% | 21,049 |
+| Duplicate copies | 103 | 0.49% | 20,946 |
+| Invalid records | 606 | 2.87% | 20,340 |
+| Inconclusive records | 28 | 0.13% | 20,312 |
+| No-spill records | 1,875 | 8.89% | 18,437 |
+| **Total excluded** | **2,648** | **12.56%** | **-** |
+| **Retained for analysis** | **18,437** | **87.44%** | **18,437** |
 
-| File | Description |
-| :--- | :--- |
-| [`01_data_cleaning.sql`](./postgresql/01_data_cleaning.sql) | Database cleaning and correction operations |
-| [`02_views_and_filtering.sql`](./postgresql/02_views_and_filtering.sql) | Analytical view creation and record filtering |
-| [`03_exploratory_analysis.sql`](./postgresql/03_exploratory_analysis.sql) | Exploratory queries and descriptive analysis |
-| [`04_validation_and_audits.sql`](./postgresql/04_validation_and_audits.sql) | Validation checks and audit queries |
+The analytical view therefore retains 87.44% of the original records, while 12.56% were excluded through the documented filtering process.
 
-The scripts and database documentation are available in [`postgresql/`](./postgresql/).
+#### Analytical View Composition
 
-## Power BI Dashboards
+The final analytical view contains confirmed and reviewed records.
 
-Power BI was used to develop interactive dashboards from the prepared data.
+| Classification | Records | Percentage of analytical view |
+| --- | ---: | ---: |
+| Confirmed | 17,127 | 92.90% |
+| Reviewed | 1,310 | 7.10% |
+| **Total** | **18,437** | **100.00%** |
 
-The dashboards provide a visual way to explore reported oil spill incidents, examine patterns across relevant categories, and communicate information from the analysis.
+Reviewed records were retained rather than automatically discarded.
 
-The reporting work forms the visualisation stage of the project, building on the cleaned dataset and PostgreSQL analysis.
+#### Records Without Incident Dates
 
-Dashboard files and related documentation are organised in [`power-bi/`](./power-bi/).
+A total of 602 records in the analytical view have no incident date.
+
+| Classification | Undated records | Percentage of analytical view |
+| --- | ---: | ---: |
+| Confirmed | 566 | 3.07% |
+| Reviewed | 36 | 0.20% |
+| **Total undated** | **602** | **3.27%** |
+
+These records were retained in the analytical view but excluded from analyses requiring a valid incident date.
+
+### 4. Power BI Reporting
+
+The PostgreSQL analytical view was used as the input for the Power BI reporting component.
+
+The imported PostgreSQL view supplied 81 columns. Seven additional Power Query-derived columns were added in Power BI, producing an 88-column working table.
+
+The reporting component includes DAX measures, calculated tables, semantic-model documentation and visual documentation.
+
+The dashboard contains six report pages:
+
+1. Home
+2. Executive Overview
+3. Geographic Incident Analysis
+4. Environmental Response & Remediation
+5. Company Reporting and Operational Pattern
+6. Environmental and Data Quality
+
+The Power BI documentation includes 56 exported DAX measures, calculated-table definitions, data-model documentation, visual references and transformation logic.
+
+The completed `.pbix` report is available in the repository for download and exploration using Microsoft Power BI Desktop.
+
+## Key Data-Quality Observations
+
+The profiling and cleaning work identified several issues relevant to interpreting the dataset:
+
+- Geographic fields contain missing values and inconsistent location names.
+- Company names include spelling variations, abbreviations and entries requiring further verification.
+- Estimated quantity fields contain blanks and non-numeric text.
+- Cleanup and remediation fields are less complete than core incident-identification fields.
+- Several incident dates and operational dates are unavailable.
+- Coordinate values require validation before geographic interpretation.
+
+These observations demonstrate why data-quality assessment is essential before using reported incident records for environmental analysis or operational comparisons.
 
 ## Data Interpretation and Limitations
 
-The source data has limitations that need to be considered when interpreting the results.
+This project analyses reported incident records. Its findings should not be interpreted beyond what the available data supports.
 
-* **Incomplete records:** Some incidents have missing dates, locations, company details, or environmental measurements.
-* **Uncertain classifications:** Not all reported causes, contaminants, habitats, and administrative locations could be confidently matched to reference categories.
-* **Quantity measurements:** Reported quantities do not consistently include measurement units. This limits the reliability of combined volume calculations and comparisons.
-* **Spill-area measurements:** Many numerical spill-area values have no stated unit, while other records use different units. A single overall spill-area total or average would therefore be misleading.
-* **Geographical screening:** Coordinates were checked against a defined Nigeria bounding box. This check does not independently confirm an incident’s exact location or verify its state or LGA.
-* **Reporting coverage:** The dataset represents incidents available through the NOSDRA source. It should not be interpreted as a complete record of every oil spill that has occurred in Nigeria.
+1. **Reported information:** Incident records reflect information captured by the source platform and are not independent environmental measurements.
+2. **Missing information:** Incomplete fields limit the coverage of some geographic, quantity, cleanup and remediation analyses.
+3. **Geographic uncertainty:** Recorded coordinates and geographic mappings require appropriate validation and do not independently establish exact contamination boundaries.
+4. **Quantity uncertainty:** Estimated spill quantities are reported values and should not be treated as independently measured quantities.
+5. **Remediation evidence:** Recorded cleanup and remediation information does not establish that remediation was completed successfully or that environmental recovery occurred.
+6. **Temporal coverage:** Records without valid incident dates cannot contribute to analyses that depend on incident dates.
+7. **Classification uncertainty:** Some source categories, names and descriptions require interpretation and should not be treated as universally standardised classifications.
 
-To avoid overstating the findings, uncertain values were flagged or retained for review where appropriate. Missing values were not automatically converted to zero, and ambiguous company names were not automatically merged.
-
-These limitations are important when using the analysis to understand environmental conditions or support operational decisions.
+The project does not independently establish soil, surface-water, groundwater, sediment or ecosystem contamination. Such conclusions require appropriate environmental sampling, laboratory analysis and supporting field evidence.
 
 ## Repository Structure
 
-* 📁 **Niger-Delta-Oil-Spill-and-Environmental-Risk-Analysis/**
-  * 📄 [README.md](./README.md)
-  * 📁 [excel-power-query/](./excel-power-query/)
-    * 📄 [README.md](./excel-power-query/README.md)
-    * 📁 [queries/](./excel-power-query/queries/)
-    * 📁 [query-inventory/](./excel-power-query/query-inventory/)
-    * 📁 [validation/](./excel-power-query/validation/)
-      * 📄 [README.md](./excel-power-query/validation/README.md)
-      * 📄 [Data_Cleaning_Validation_Report.pdf](./excel-power-query/validation/Data_Cleaning_Validation_Report.pdf)
-      * 📄 [Data_Cleaning_Validation_Report.docx](./excel-power-query/validation/Data_Cleaning_Validation_Report.docx)
-  * 📁 [postgresql/](./postgresql/)
-    * 📄 [README.md](./postgresql/README.md)
-    * 📄 [01_data_cleaning.sql](./postgresql/01_data_cleaning.sql)
-    * 📄 [02_views_and_filtering.sql](./postgresql/02_views_and_filtering.sql)
-    * 📄 [03_exploratory_analysis.sql](./postgresql/03_exploratory_analysis.sql)
-    * 📄 [04_validation_and_audits.sql](./postgresql/04_validation_and_audits.sql)
-  * 📁 [power-bi/](./power-bi/)
-    * 📄 [README.md](./power-bi/README.md)
-    * 📁 [transformations/](./power-bi/transformations/)
-    * 📁 [dashboards/](./power-bi/dashboards/)
-  * 📁 [evidence/](./evidence/)
-    * 📁 [excel-power-query/](./evidence/excel-power-query/)
-    * 📁 [postgresql/](./evidence/postgresql/)
-    * 📁 [power-bi/](./evidence/power-bi/)
-  * 📁 [documentation/](./documentation/)
-    * 📁 [technical-documentation/](./documentation/technical-documentation/)
-    * 📁 [methodology/](./documentation/methodology/)
-    * 📁 [data-dictionary/](./documentation/data-dictionary/)
+```text
+Niger-Delta-Oil-Spill-Analysis/
+│
+├── README.md
+│
+├── power-bi/
+│   ├── dashboard/
+│   │   ├── README.md
+│   │   ├── DAX_MEASURES.md
+│   │   ├── DAX_MEASURE_INDEX.csv
+│   │   ├── CALCULATED_TABLES.md
+│   │   ├── DATA_MODEL.md
+│   │   ├── VISUAL_DOCUMENTATION.md
+│   │   └── Niger Delta Oil Spill and Environmental Risk Analysis 2.pbix
+│   │
+│   └── transformations/
+│       ├── POWER_QUERY_TRANSFORMATIONS.md
+│       └── POWER_BI_DATA_PREPARATION_AND_SCHEMA_EXTENSION.md
+│
+├── evidence/
+│   ├── README.md
+│   ├── Excel-Power-Query/
+│   ├── PostgreSQL/
+│   └── Power-BI/
+│
+└── [PostgreSQL SQL folders and other project documentation]
+```
 
-## Project Documentation
+The structure above highlights the main project components. Individual SQL and documentation subfolders contain the supporting scripts and materials.
 
-Supporting materials are organised within the repository:
+## Project Documentation and Evidence
 
-* [**Excel and Power Query:**](./excel-power-query/) Transformation queries, query inventory, and validation reports.
-* [**PostgreSQL:**](./postgresql/) SQL scripts, filtering logic, exploratory queries, and audit checks.
-* [**Power BI:**](./power-bi/) Dashboard files, transformations, and reporting documentation.
-* [**Evidence:**](./evidence/) Screenshots and supporting project materials.
-* [**Documentation:**](./documentation/) Technical notes, methodology, and data dictionary.
+The repository contains supporting materials for reviewing the different stages of the analysis.
+
+- [Excel Power Query](evidence/Excel-Power-Query/): Cleaning logic, transformation code and supporting evidence.
+- [PostgreSQL](evidence/PostgreSQL/): SQL scripts for data cleaning, analytical views, exploratory analysis, validation and audits.
+- [Power BI](power-bi/dashboard/): Dashboard documentation, DAX measures, calculated tables, model information and transformation logic.
+- [Evidence](evidence/): Screenshots supporting the documented analytical and reporting work.
+- **Documentation:** Project methodology, workflow and supporting technical records.
+
+## Accessing the Power BI Dashboard
+
+The Power BI report file is available in the Power BI dashboard folder.
+
+**[Download Niger Delta Oil Spill and Environmental Risk Analysis 2 (.pbix)](power-bi/dashboard/Niger%20Delta%20Oil%20Spill%20and%20Environmental%20Risk%20Analysis%202.pbix)**
+
+Download the `.pbix` file and open it using Microsoft Power BI Desktop to explore the report interactively.
+
+[Dashboard screenshots](evidence/Power-BI/) are available in the Power BI evidence folder.
 
 ## Conclusion
 
-This project brings together data preparation, database analysis, validation, and visualisation to examine reported oil spill incidents in Nigeria.
+This project demonstrates an end-to-end environmental data analytics workflow, from source-data profiling and preparation to relational database analysis, validation and business intelligence reporting.
 
-Beyond producing analytical summaries and dashboards, the work documents how the source records were handled, how the analysis population was defined, and where data limitations affect interpretation.
+The analytical filtering process retained 18,437 of the original 21,085 records, representing 87.44% of the dataset. The remaining 12.56% were excluded through documented sequential filtering rules.
 
-The result is a structured and documented approach to analysing reported oil spill data and examining environmental risks.
+By documenting data-quality issues, analytical decisions and interpretation limits, the project provides a transparent approach to examining reported oil-spill incident information and communicating its potential value for environmental monitoring and operational assessment.
+
+## Attribution and Disclaimer
+
+NOSDRA and the Nigerian Oil Spill Monitor are acknowledged as the source institution and platform for the reported incident records.
+
+This is an independent analytical portfolio project. It is not an official NOSDRA publication, does not represent NOSDRA's institutional position and is not endorsed by the agency.
+
+## License
+
+No open-source license has been selected for this repository. Public visibility does not automatically grant permission to reuse its contents.
